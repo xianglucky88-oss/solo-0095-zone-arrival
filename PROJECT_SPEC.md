@@ -16,5 +16,5 @@
 | 延时预算 | 读取分区首达、套用延时上限 | 给出共同对齐目标与各区补偿 | 超预算分区保留残差 | `node tools/check.js budget` |
 | 对齐残差 | 计算补偿后的到达位置、查阅残差状态 | 区分对齐、超出预算和未测分区 | 缺失首达读数不产生虚构残差 | `node tools/check.js residual` |
 | 校准试听 | 构建前后对照混音、下载 WAV | 用共用增益输出立体声 PCM 对照 | 所有分区未测时无试听输出 | `node tools/check.js listening` |
-| 对照波形 | 将校准前后波形绘至同一视图 | 两侧波形可直接对比缩放及信号分布 | 未测分区不纳入曲线求和 | `node tools/check.js compare` |
+| 对照波形 | 打开对照波形、比较校准前后曲线 | 两侧波形可直接对比缩放及信号分布 | 未测分区不纳入曲线求和 | `node tools/check.js compare` |
 | 校准表 | 生成延时配置、下载 JSON | 保留采样率、对齐目标和分区状态 | 未测分区明确记录不可用 | `node tools/check.js export` |
