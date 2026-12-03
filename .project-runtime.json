@@ -1,0 +1,51 @@
+{
+  "language": "JavaScript",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "session",
+      "command": "node tools/check.js session"
+    },
+    {
+      "workflow_id": "first",
+      "command": "node tools/check.js first"
+    },
+    {
+      "workflow_id": "refine",
+      "command": "node tools/check.js refine"
+    },
+    {
+      "workflow_id": "polarity",
+      "command": "node tools/check.js polarity"
+    },
+    {
+      "workflow_id": "evidence",
+      "command": "node tools/check.js evidence"
+    },
+    {
+      "workflow_id": "budget",
+      "command": "node tools/check.js budget"
+    },
+    {
+      "workflow_id": "residual",
+      "command": "node tools/check.js residual"
+    },
+    {
+      "workflow_id": "listening",
+      "command": "node tools/check.js listening"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "node tools/check.js compare"
+    },
+    {
+      "workflow_id": "export",
+      "command": "node tools/check.js export"
+    }
+  ]
+}

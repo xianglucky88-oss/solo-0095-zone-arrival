@@ -1,0 +1,353 @@
+{
+  "name": "到声校准台",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "domain/artifacts",
+      "file": "domain/artifacts.js"
+    },
+    {
+      "id": "domain/charts",
+      "file": "domain/charts.js"
+    },
+    {
+      "id": "domain/clock",
+      "file": "domain/clock.js"
+    },
+    {
+      "id": "domain/correlation",
+      "file": "domain/correlation.js"
+    },
+    {
+      "id": "domain/delay-plan",
+      "file": "domain/delay-plan.js"
+    },
+    {
+      "id": "domain/format",
+      "file": "domain/format.js"
+    },
+    {
+      "id": "domain/guard",
+      "file": "domain/guard.js"
+    },
+    {
+      "id": "domain/input",
+      "file": "domain/input.js"
+    },
+    {
+      "id": "domain/interpolation",
+      "file": "domain/interpolation.js"
+    },
+    {
+      "id": "domain/measurement",
+      "file": "domain/measurement.js"
+    },
+    {
+      "id": "domain/mix",
+      "file": "domain/mix.js"
+    },
+    {
+      "id": "domain/peaks",
+      "file": "domain/peaks.js"
+    },
+    {
+      "id": "domain/pipeline",
+      "file": "domain/pipeline.js"
+    },
+    {
+      "id": "domain/product",
+      "file": "domain/product.js"
+    },
+    {
+      "id": "domain/sample",
+      "file": "domain/sample.js"
+    },
+    {
+      "id": "domain/signal",
+      "file": "domain/signal.js"
+    },
+    {
+      "id": "domain/svg",
+      "file": "domain/svg.js"
+    },
+    {
+      "id": "domain/views",
+      "file": "domain/views.js"
+    },
+    {
+      "id": "domain/wav",
+      "file": "domain/wav.js"
+    },
+    {
+      "id": "tools/assets",
+      "file": "tools/assets.js"
+    },
+    {
+      "id": "tools/build",
+      "file": "tools/build.js"
+    },
+    {
+      "id": "tools/check",
+      "file": "tools/check.js"
+    },
+    {
+      "id": "tools/modules",
+      "file": "tools/modules.js"
+    },
+    {
+      "id": "tools/serve",
+      "file": "tools/serve.js"
+    },
+    {
+      "id": "tools/usage-check",
+      "file": "tools/usage-check.js"
+    },
+    {
+      "id": "ui/app",
+      "file": "ui/app.js"
+    },
+    {
+      "id": "ui/commands",
+      "file": "ui/commands.js"
+    },
+    {
+      "id": "ui/dom",
+      "file": "ui/dom.js"
+    },
+    {
+      "id": "ui/download",
+      "file": "ui/download.js"
+    },
+    {
+      "id": "ui/exports",
+      "file": "ui/exports.js"
+    },
+    {
+      "id": "ui/inputs",
+      "file": "ui/inputs.js"
+    },
+    {
+      "id": "ui/metrics",
+      "file": "ui/metrics.js"
+    },
+    {
+      "id": "ui/navigation",
+      "file": "ui/navigation.js"
+    },
+    {
+      "id": "ui/proof",
+      "file": "ui/proof.js"
+    },
+    {
+      "id": "ui/read-source",
+      "file": "ui/read-source.js"
+    },
+    {
+      "id": "ui/records",
+      "file": "ui/records.js"
+    },
+    {
+      "id": "ui/screen",
+      "file": "ui/screen.js"
+    },
+    {
+      "id": "ui/session",
+      "file": "ui/session.js"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "session",
+      "name": "会话素材",
+      "entry": "浏览器工作流“会话素材”",
+      "steps": [
+        "载入已采样探针和多分区 PCM",
+        "查看素材"
+      ],
+      "success": "显示采样率及各区录音长度",
+      "failure": "拒绝能量不足的探针与搜索代价过大的输入",
+      "verification": "node tools/check.js session",
+      "module_ids": [
+        "domain/input",
+        "domain/signal",
+        "domain/pipeline",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "first",
+      "name": "首达检测",
+      "entry": "浏览器工作流“首达检测”",
+      "steps": [
+        "扫描相关轨迹",
+        "比较可用峰"
+      ],
+      "success": "选合格最早峰，展示各分区检测位置",
+      "failure": "无合格峰的分区标为未测",
+      "verification": "node tools/check.js first",
+      "module_ids": [
+        "domain/correlation",
+        "domain/peaks",
+        "domain/measurement",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "refine",
+      "name": "细化采样",
+      "entry": "浏览器工作流“细化采样”",
+      "steps": [
+        "查阅整点首达",
+        "换算亚样点时间"
+      ],
+      "success": "表格并列整数和细化读数",
+      "failure": "不可可靠插值时保留整数峰",
+      "verification": "node tools/check.js refine",
+      "module_ids": [
+        "domain/interpolation",
+        "domain/measurement",
+        "domain/clock",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "polarity",
+      "name": "极性判读",
+      "entry": "浏览器工作流“极性判读”",
+      "steps": [
+        "测量首达峰符号",
+        "查看波形校正"
+      ],
+      "success": "反相读数保留带符号增益并用于混音",
+      "failure": "未测录音不被当成正相来源",
+      "verification": "node tools/check.js polarity",
+      "module_ids": [
+        "domain/measurement",
+        "domain/correlation",
+        "domain/mix",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "信号证据",
+      "entry": "浏览器工作流“信号证据”",
+      "steps": [
+        "查看合格峰列表",
+        "核对相关曲线"
+      ],
+      "success": "提供候选位置、相似度及有符号增益",
+      "failure": "低门槛峰不进入候选表",
+      "verification": "node tools/check.js evidence",
+      "module_ids": [
+        "domain/peaks",
+        "domain/correlation",
+        "domain/charts",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "延时预算",
+      "entry": "浏览器工作流“延时预算”",
+      "steps": [
+        "读取分区首达",
+        "套用延时上限"
+      ],
+      "success": "给出共同对齐目标与各区补偿",
+      "failure": "超预算分区保留残差",
+      "verification": "node tools/check.js budget",
+      "module_ids": [
+        "domain/delay-plan",
+        "domain/measurement",
+        "domain/input",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "residual",
+      "name": "对齐残差",
+      "entry": "浏览器工作流“对齐残差”",
+      "steps": [
+        "计算补偿后的到达位置",
+        "查阅残差状态"
+      ],
+      "success": "区分对齐、超出预算和未测分区",
+      "failure": "缺失首达读数不产生虚构残差",
+      "verification": "node tools/check.js residual",
+      "module_ids": [
+        "domain/delay-plan",
+        "domain/clock",
+        "domain/artifacts",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "listening",
+      "name": "校准试听",
+      "entry": "浏览器工作流“校准试听”",
+      "steps": [
+        "构建前后对照混音",
+        "下载 WAV"
+      ],
+      "success": "用共用增益输出立体声 PCM 对照",
+      "failure": "所有分区未测时无试听输出",
+      "verification": "node tools/check.js listening",
+      "module_ids": [
+        "domain/mix",
+        "domain/clock",
+        "domain/wav",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "对照波形",
+      "entry": "浏览器工作流“对照波形”",
+      "steps": [
+        "将校准前后波形绘至同一视图"
+      ],
+      "success": "两侧波形可直接对比缩放及信号分布",
+      "failure": "未测分区不纳入曲线求和",
+      "verification": "node tools/check.js compare",
+      "module_ids": [
+        "domain/charts",
+        "domain/mix",
+        "domain/clock",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "校准表",
+      "entry": "浏览器工作流“校准表”",
+      "steps": [
+        "生成延时配置",
+        "下载 JSON"
+      ],
+      "success": "保留采样率、对齐目标和分区状态",
+      "failure": "未测分区明确记录不可用",
+      "verification": "node tools/check.js export",
+      "module_ids": [
+        "domain/artifacts",
+        "domain/delay-plan",
+        "domain/format",
+        "domain/views"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "会话素材",
+      "首达检测",
+      "细化采样",
+      "极性判读",
+      "信号证据",
+      "延时预算",
+      "对齐残差",
+      "校准试听",
+      "对照波形",
+      "校准表"
+    ]
+  }
+}
