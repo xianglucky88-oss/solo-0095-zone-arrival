@@ -63,6 +63,14 @@
       "file": "domain/sample.js"
     },
     {
+      "id": "domain/schedule-audio",
+      "file": "domain/schedule-audio.js"
+    },
+    {
+      "id": "domain/schedule-proof",
+      "file": "domain/schedule-proof.js"
+    },
+    {
       "id": "domain/signal",
       "file": "domain/signal.js"
     },
@@ -93,6 +101,18 @@
     {
       "id": "tools/modules",
       "file": "tools/modules.js"
+    },
+    {
+      "id": "tools/schedule-check",
+      "file": "tools/schedule-check.js"
+    },
+    {
+      "id": "tools/schedule-test",
+      "file": "tools/schedule-test.js"
+    },
+    {
+      "id": "tools/schedule-ui-test",
+      "file": "tools/schedule-ui-test.js"
     },
     {
       "id": "tools/serve",
@@ -145,6 +165,14 @@
     {
       "id": "ui/records",
       "file": "ui/records.js"
+    },
+    {
+      "id": "ui/schedule-app",
+      "file": "ui/schedule-app.js"
+    },
+    {
+      "id": "ui/schedule-chart",
+      "file": "ui/schedule-chart.js"
     },
     {
       "id": "ui/screen",
@@ -335,6 +363,29 @@
         "domain/format",
         "domain/views"
       ]
+    },
+    {
+      "id": "schedule-proof",
+      "name": "公告排播校样",
+      "entry": "浏览器 schedule.html 或 node tools/schedule-check.js",
+      "steps": [
+        "载入归一化有符号箱到席通路和公告候选起播样点",
+        "检测首达并构造半开保护窗",
+        "枚举排播组合并核对遮盖、席位峰值和箱送播幅值",
+        "按最早实声结束和工单顺序选择方案，展示冲突来源并生成试听 WAV"
+      ],
+      "success": "原试单乙只能在第 2 样点播；甲末项反相后同刻开播可签",
+      "failure": "首达未测到要求补录；无可行排播时返回冲突诊断",
+      "verification": "node tools/schedule-check.js",
+      "module_ids": [
+        "domain/schedule-proof",
+        "domain/schedule-audio",
+        "ui/schedule-app",
+        "ui/schedule-chart",
+        "tools/schedule-check",
+        "tools/schedule-test",
+        "tools/schedule-ui-test"
+      ]
     }
   ],
   "complexity": {
@@ -348,7 +399,8 @@
       "对齐残差",
       "校准试听",
       "对照波形",
-      "校准表"
+      "校准表",
+      "公告排播校样"
     ]
   }
 }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>排播校样 · 到声校准台</title>
+  <link rel="stylesheet" href="./screen.css">
+  <link rel="stylesheet" href="./schedule.css">
+</head>
+<body>
+<header>
+  <p><a href="./index.html">← 返回普通分区校准</a></p>
+  <h1>展馆公告排播校样</h1>
+  <p>按同一零帧合成箱送播与各席听到的有符号尾声，核定保护窗、峰值、起播选择和冲突来源。</p>
+</header>
+<main>
+  <section id="controls" aria-label="操作">
+    <div id="work-actions"></div>
+    <label>导入素材 <input id="source-file" type="file" accept=".json,application/json"></label>
+    <button id="download-json" type="button">下载校样 JSON</button>
+  </section>
+  <p id="notice" role="status"></p>
+
+  <section id="summary" aria-label="排播结论"></section>
+
+  <section id="proof-card" aria-label="同零帧波形校样">
+    <h2>同零帧波形与保护窗</h2>
+    <div id="proof"></div>
+    <p id="chart-legend" class="hint"></p>
+  </section>
+
+  <section class="grid-two">
+    <section id="arrival-card">
+      <h2>实测首达</h2>
+      <div id="arrival-table"></div>
+    </section>
+    <section id="schedule-card">
+      <h2>签发排播与保护窗</h2>
+      <div id="schedule-table"></div>
+    </section>
+  </section>
+
+  <section id="peak-card">
+    <h2>全场峰值与送播幅值</h2>
+    <div id="peak-table"></div>
+  </section>
+
+  <section id="conflict-card">
+    <h2>保护对象与冲突样点来源</h2>
+    <div id="conflict-table"></div>
+  </section>
+
+  <section id="audio-card">
+    <h2>保留签发幅度与尾声的试听</h2>
+    <div id="audio-list"></div>
+    <div class="pair-controls">
+      <label>实际送播箱 <select id="box-select"></select></label>
+      <label>任一席试听 <select id="seat-select"></select></label>
+      <button id="make-pair" type="button">生成同零帧对照 WAV</button>
+    </div>
+    <div id="pair-audio"></div>
+  </section>
+
+  <details open>
+    <summary>排播素材 JSON（可编辑后应用）</summary>
+    <label for="source-text">字段沿用 domain/schedule-proof.js 的规范；公告至多 8 条，每条起播候选至多 5 个。</label>
+    <textarea id="source-text" rows="18" spellcheck="false"></textarea>
+    <button id="apply" type="button">应用素材并校样</button>
+    <button id="load-baseline" type="button">载入原试单</button>
+    <button id="load-modified" type="button">载入末项反相试单</button>
+  </details>
+</main>
+<script type="module" src="./ui/schedule-app.js"></script>
+</body>
+</html>

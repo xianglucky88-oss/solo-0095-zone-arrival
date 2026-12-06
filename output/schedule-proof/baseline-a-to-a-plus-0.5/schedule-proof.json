@@ -1,0 +1,419 @@
+{
+  "ok": true,
+  "status": "signed",
+  "format": "announcement-schedule-proof/1",
+  "evaluated": 3,
+  "feasibleCount": 1,
+  "rejectedDiagnostics": [
+    {
+      "starts": [
+        0,
+        0
+      ],
+      "assignment": [
+        {
+          "order": 0,
+          "id": "甲",
+          "label": "甲公告",
+          "box": "甲箱",
+          "seat": "甲席",
+          "start": 0
+        },
+        {
+          "order": 1,
+          "id": "乙",
+          "label": "乙公告",
+          "box": "乙箱",
+          "seat": "乙席",
+          "start": 0
+        }
+      ],
+      "soundEndExclusive": 3,
+      "violations": [
+        {
+          "kind": "seat-peak",
+          "seat": "甲席",
+          "sample": 2,
+          "timeSeconds": 0.00025,
+          "limit": 0.6,
+          "actual": 0.65,
+          "absolute": 0.65,
+          "sources": [
+            {
+              "announcementId": "甲",
+              "label": "甲公告",
+              "box": "甲箱",
+              "start": 0,
+              "contribution": 0.25,
+              "terms": [
+                {
+                  "programIndex": 0,
+                  "pathIndex": 2,
+                  "programValue": 0.5,
+                  "pathValue": 0.5,
+                  "signedContribution": 0.25
+                }
+              ]
+            },
+            {
+              "announcementId": "乙",
+              "label": "乙公告",
+              "box": "乙箱",
+              "start": 0,
+              "contribution": 0.4,
+              "terms": [
+                {
+                  "programIndex": 0,
+                  "pathIndex": 2,
+                  "programValue": 0.5,
+                  "pathValue": 0.8,
+                  "signedContribution": 0.4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "starts": [
+        0,
+        1
+      ],
+      "assignment": [
+        {
+          "order": 0,
+          "id": "甲",
+          "label": "甲公告",
+          "box": "甲箱",
+          "seat": "甲席",
+          "start": 0
+        },
+        {
+          "order": 1,
+          "id": "乙",
+          "label": "乙公告",
+          "box": "乙箱",
+          "seat": "乙席",
+          "start": 1
+        }
+      ],
+      "soundEndExclusive": 4,
+      "violations": [
+        {
+          "kind": "masking",
+          "protectedAnnouncementId": "乙",
+          "protectedLabel": "乙公告",
+          "seat": "乙席",
+          "arrivalSample": 0,
+          "window": [
+            1,
+            2
+          ],
+          "sample": 1,
+          "timeSeconds": 0.000125,
+          "limit": 0.1,
+          "actual": 0.2,
+          "absolute": 0.2,
+          "sources": [
+            {
+              "announcementId": "甲",
+              "label": "甲公告",
+              "box": "甲箱",
+              "start": 0,
+              "contribution": 0.2,
+              "terms": [
+                {
+                  "programIndex": 0,
+                  "pathIndex": 1,
+                  "programValue": 0.5,
+                  "pathValue": 0.4,
+                  "signedContribution": 0.2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "seat-peak",
+          "seat": "乙席",
+          "sample": 1,
+          "timeSeconds": 0.000125,
+          "limit": 0.6,
+          "actual": 0.7,
+          "absolute": 0.7,
+          "sources": [
+            {
+              "announcementId": "甲",
+              "label": "甲公告",
+              "box": "甲箱",
+              "start": 0,
+              "contribution": 0.2,
+              "terms": [
+                {
+                  "programIndex": 0,
+                  "pathIndex": 1,
+                  "programValue": 0.5,
+                  "pathValue": 0.4,
+                  "signedContribution": 0.2
+                }
+              ]
+            },
+            {
+              "announcementId": "乙",
+              "label": "乙公告",
+              "box": "乙箱",
+              "start": 1,
+              "contribution": 0.5,
+              "terms": [
+                {
+                  "programIndex": 0,
+                  "pathIndex": 0,
+                  "programValue": 0.5,
+                  "pathValue": 1,
+                  "signedContribution": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "selected": {
+    "ok": true,
+    "starts": [
+      0,
+      2
+    ],
+    "assignment": [
+      {
+        "order": 0,
+        "id": "甲",
+        "label": "甲公告",
+        "box": "甲箱",
+        "seat": "甲席",
+        "start": 0
+      },
+      {
+        "order": 1,
+        "id": "乙",
+        "label": "乙公告",
+        "box": "乙箱",
+        "seat": "乙席",
+        "start": 2
+      }
+    ],
+    "sampleRate": 8000,
+    "frameCount": 5,
+    "soundEndExclusive": 5,
+    "lastSoundSample": 4,
+    "lastNonZeroSample": 4,
+    "guardEndExclusive": 3,
+    "arrivals": [
+      {
+        "announcementId": "甲",
+        "label": "甲公告",
+        "box": "甲箱",
+        "seat": "甲席",
+        "arrival": {
+          "status": "detected",
+          "index": 0,
+          "value": 1,
+          "absolute": 1
+        }
+      },
+      {
+        "announcementId": "乙",
+        "label": "乙公告",
+        "box": "乙箱",
+        "seat": "乙席",
+        "arrival": {
+          "status": "detected",
+          "index": 0,
+          "value": 1,
+          "absolute": 1
+        }
+      }
+    ],
+    "seats": [
+      {
+        "id": "甲席",
+        "samples": [
+          0.5,
+          0,
+          0.25,
+          0,
+          0.4
+        ],
+        "peak": 0.5,
+        "peakSamples": [
+          0
+        ],
+        "limit": 0.6,
+        "overLimitSamples": []
+      },
+      {
+        "id": "乙席",
+        "samples": [
+          0,
+          0.2,
+          0.5,
+          0,
+          -0.25
+        ],
+        "peak": 0.5,
+        "peakSamples": [
+          2
+        ],
+        "limit": 0.6,
+        "overLimitSamples": []
+      }
+    ],
+    "boxes": [
+      {
+        "id": "甲箱",
+        "samples": [
+          0.5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak": 0.5,
+        "peakSamples": [
+          0
+        ],
+        "limit": 1,
+        "overLimitSamples": []
+      },
+      {
+        "id": "乙箱",
+        "samples": [
+          0,
+          0,
+          0.5,
+          0,
+          0
+        ],
+        "peak": 0.5,
+        "peakSamples": [
+          2
+        ],
+        "limit": 1,
+        "overLimitSamples": []
+      }
+    ],
+    "violations": []
+  },
+  "waveforms": {
+    "length": 5,
+    "sampleRate": 8000,
+    "seats": [
+      {
+        "id": "甲席",
+        "samples": [
+          0.5,
+          0,
+          0.25,
+          0,
+          0.4
+        ],
+        "peak": 0.5,
+        "peakSamples": [
+          0
+        ],
+        "limit": 0.6
+      },
+      {
+        "id": "乙席",
+        "samples": [
+          0,
+          0.2,
+          0.5,
+          0,
+          -0.25
+        ],
+        "peak": 0.5,
+        "peakSamples": [
+          2
+        ],
+        "limit": 0.6
+      }
+    ],
+    "boxes": [
+      {
+        "id": "甲箱",
+        "samples": [
+          0.5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak": 0.5,
+        "peakSamples": [
+          0
+        ],
+        "limit": 1
+      },
+      {
+        "id": "乙箱",
+        "samples": [
+          0,
+          0,
+          0.5,
+          0,
+          0
+        ],
+        "peak": 0.5,
+        "peakSamples": [
+          2
+        ],
+        "limit": 1
+      }
+    ]
+  },
+  "selection": {
+    "rule": "先最小化实声结束排他帧；同帧时按工单顺序比较起播样点元组（升序）。",
+    "soundEndExclusive": 5,
+    "starts": [
+      0,
+      2
+    ]
+  },
+  "arrivals": {
+    "甲箱\u0000甲席": {
+      "status": "detected",
+      "index": 0,
+      "value": 1,
+      "absolute": 1
+    },
+    "甲箱\u0000乙席": {
+      "status": "detected",
+      "index": 1,
+      "value": 0.4,
+      "absolute": 0.4
+    },
+    "乙箱\u0000甲席": {
+      "status": "detected",
+      "index": 2,
+      "value": 0.8,
+      "absolute": 0.8
+    },
+    "乙箱\u0000乙席": {
+      "status": "detected",
+      "index": 0,
+      "value": 1,
+      "absolute": 1
+    }
+  },
+  "seatIds": [
+    "甲席",
+    "乙席"
+  ],
+  "boxIds": [
+    "甲箱",
+    "乙箱"
+  ]
+}

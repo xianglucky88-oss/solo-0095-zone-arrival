@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "schedule-check": "node tools/schedule-check.js",
+    "test": "node --test tools/schedule-test.js tools/schedule-ui-test.js"
   },
   "engines": {
     "node": ">=20"
