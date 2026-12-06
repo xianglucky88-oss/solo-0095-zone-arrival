@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import { peak } from '../domain/signal.js';
 export function verify(product, view) {
-    const input = product.sample(), r = product.load(input);
+    const speaker = view.id.startsWith('speaker-');
+    const input = speaker ? product.speakerSample() : product.sample();
+    const r = product.load(input);
+    if (speaker) {
+        assert.equal(r.passed, true);
+        assert.equal(r.signed, 0.75);
+        const result = view.read(r);
+        assert.ok(result.art?.svg || result.files?.length || result.rows?.length, `${view.id} has no output`);
+        return result;
+    }
     assert.deepEqual(r.measured.map(z => z.reading.coarse), [21, 52, 77]);
     assert.deepEqual(r.measured.map(z => z.reading.polarity), [1, -1, 1]);
     assert.equal(r.delay.rows.at(-1).status, 'outside-budget');
