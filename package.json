@@ -6,7 +6,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "test": "node tools/safe-switch-check.js && node tools/check.js",
+    "safe-check": "node tools/safe-switch-check.js",
+    "safe": "node tools/safe-switch.js"
   },
   "engines": {
     "node": ">=20"

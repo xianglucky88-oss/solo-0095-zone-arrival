@@ -1,0 +1,163 @@
+{
+  "outDir": "/workspace/deliverables/acceptance",
+  "paths": {
+    "workOrder": "/workspace/deliverables/acceptance/work-order.json",
+    "table": "/workspace/deliverables/acceptance/safe-switch-table.json",
+    "preview": "/workspace/deliverables/acceptance/safe-switch-preview.wav",
+    "swappedTable": "/workspace/deliverables/acceptance/swapped-table.json",
+    "swappedVerification": "/workspace/deliverables/acceptance/swapped-verification.json",
+    "swappedDiagnostic": "/workspace/deliverables/acceptance/swapped-switching-diagnostic.wav",
+    "deadlineThreeWorkOrder": "/workspace/deliverables/acceptance/deadline-3-work-order.json",
+    "deadlineThreeReport": "/workspace/deliverables/acceptance/deadline-3-report.json",
+    "oldOnlyFallback": "/workspace/deliverables/acceptance/old-only-fallback.wav"
+  },
+  "solution": {
+    "status": "safe",
+    "completionSample": 4,
+    "events": [
+      {
+        "effectiveOrder": 1,
+        "processorId": "P1",
+        "sample": 3
+      },
+      {
+        "effectiveOrder": 2,
+        "processorId": "P2",
+        "sample": 4
+      }
+    ],
+    "length": 7,
+    "protectionGain": 1,
+    "rightFloat": [
+      0,
+      0,
+      0,
+      -0.25,
+      -0.25,
+      0,
+      0.1875
+    ],
+    "rightPcm16": [
+      0,
+      0,
+      0,
+      -8192,
+      -8192,
+      0,
+      6144
+    ],
+    "leftPcm16": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rightPcm16Decoded": [
+      0,
+      0,
+      0,
+      -0.250008,
+      -0.250008,
+      0,
+      0.187506
+    ],
+    "safety": {
+      "safe": true,
+      "firstViolation": null,
+      "maxAmplitude": 0.25,
+      "maxAdjacentDifference": 0.25,
+      "startBoundary": 0,
+      "endBoundary": 0.1875
+    }
+  },
+  "swapped": {
+    "status": "limit-exceeded",
+    "valid": false,
+    "firstViolation": {
+      "sample": 4,
+      "kind": "adjacent-difference",
+      "channel": "right",
+      "value": 0.375,
+      "limit": 0.3125,
+      "excess": 0.0625
+    },
+    "rightFloat": [
+      0,
+      0,
+      0,
+      0.125,
+      -0.25,
+      0,
+      0.1875
+    ]
+  },
+  "deadlineThree": {
+    "status": "no-safe-schedule",
+    "allowedSlots": [
+      2,
+      3
+    ],
+    "candidateCount": 2,
+    "firstAttemptViolations": [
+      {
+        "events": [
+          "P1@2",
+          "P2@3"
+        ],
+        "firstViolation": {
+          "sample": 2,
+          "kind": "amplitude",
+          "channel": "right",
+          "value": 0.75,
+          "limit": 0.3125,
+          "excess": 0.4375
+        }
+      },
+      {
+        "events": [
+          "P2@2",
+          "P1@3"
+        ],
+        "firstViolation": {
+          "sample": 2,
+          "kind": "amplitude",
+          "channel": "right",
+          "value": 0.375,
+          "limit": 0.3125,
+          "excess": 0.0625
+        }
+      }
+    ],
+    "fallbackLength": 7,
+    "fallbackRight": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fallbackPcm16Decoded": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "expectedRight": [
+    0,
+    0,
+    0,
+    -0.25,
+    -0.25,
+    0,
+    0.1875
+  ]
+}

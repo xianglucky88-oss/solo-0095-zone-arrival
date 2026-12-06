@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "safe-switch-table",
+  "workOrderId": "acceptance-equal-amplitude-anti-phase",
+  "sampleRate": 48000,
+  "programLength": 6,
+  "listeningLength": 7,
+  "deadline": 4,
+  "completionSample": 4,
+  "eventCount": 2,
+  "events": [
+    {
+      "effectiveOrder": 1,
+      "processorId": "P2",
+      "processorIndex": 1,
+      "processorName": "第二台",
+      "inputOrder": 1,
+      "sample": 3,
+      "oldDelay": 0,
+      "newDelay": 0.5
+    },
+    {
+      "effectiveOrder": 2,
+      "processorId": "P1",
+      "processorIndex": 0,
+      "processorName": "第一台",
+      "inputOrder": 0,
+      "sample": 4,
+      "oldDelay": 0,
+      "newDelay": 1
+    }
+  ]
+}

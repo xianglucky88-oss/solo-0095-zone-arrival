@@ -1,0 +1,166 @@
+{
+  "status": "no-safe-schedule",
+  "valid": false,
+  "order": {
+    "version": 1,
+    "id": "acceptance-deadline-3-fallback",
+    "sampleRate": 48000,
+    "programLength": 6,
+    "delayBudget": 2,
+    "writeSlots": [
+      2,
+      3,
+      4
+    ],
+    "deadline": 3,
+    "limits": {
+      "amplitude": 0.3125,
+      "step": 0.3125
+    },
+    "processors": [
+      {
+        "id": "P1",
+        "name": "第一台",
+        "inputOrder": 0,
+        "pcm": [
+          0.75,
+          0.75,
+          -0.75,
+          -0.25,
+          0.75,
+          0.75
+        ],
+        "oldDelay": 0,
+        "newDelay": 1
+      },
+      {
+        "id": "P2",
+        "name": "第二台",
+        "inputOrder": 1,
+        "pcm": [
+          -0.75,
+          -0.75,
+          0.75,
+          0.25,
+          -0.75,
+          -0.75
+        ],
+        "oldDelay": 0,
+        "newDelay": 0.5
+      }
+    ]
+  },
+  "table": null,
+  "reason": "所有合法拨档表均超过声幅或相邻样点差上限；按规则只试听旧档。",
+  "search": {
+    "changedProcessorIndexes": [
+      0,
+      1
+    ],
+    "allowedSlots": [
+      2,
+      3
+    ],
+    "candidateCount": 2,
+    "attempts": [
+      {
+        "completionSample": 3,
+        "events": [
+          "P1@2",
+          "P2@3"
+        ],
+        "right": {
+          "safe": false,
+          "firstViolation": {
+            "sample": 2,
+            "kind": "amplitude",
+            "channel": "right",
+            "value": 0.75,
+            "limit": 0.3125,
+            "excess": 0.4375
+          },
+          "maxAmplitude": 0.75,
+          "maxAdjacentDifference": 0.875
+        },
+        "left": {
+          "safe": true,
+          "firstViolation": null,
+          "maxAmplitude": 0,
+          "maxAdjacentDifference": 0
+        }
+      },
+      {
+        "completionSample": 3,
+        "events": [
+          "P2@2",
+          "P1@3"
+        ],
+        "right": {
+          "safe": false,
+          "firstViolation": {
+            "sample": 2,
+            "kind": "amplitude",
+            "channel": "right",
+            "value": 0.375,
+            "limit": 0.3125,
+            "excess": 0.0625
+          },
+          "maxAmplitude": 0.375,
+          "maxAdjacentDifference": 0.375
+        },
+        "left": {
+          "safe": true,
+          "firstViolation": null,
+          "maxAmplitude": 0,
+          "maxAdjacentDifference": 0
+        }
+      }
+    ]
+  },
+  "fallback": {
+    "table": {
+      "version": 1,
+      "kind": "old-only-fallback",
+      "workOrderId": "acceptance-deadline-3-fallback",
+      "sampleRate": 48000,
+      "listeningLength": 7,
+      "completionSample": null,
+      "eventCount": 0,
+      "events": []
+    },
+    "channels": {
+      "length": 7,
+      "left": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "safety": {
+      "safe": true,
+      "firstViolation": null,
+      "maxAmplitude": 0,
+      "maxAdjacentDifference": 0,
+      "startBoundary": 0,
+      "endBoundary": 0
+    },
+    "protection": {
+      "protectionGain": 1,
+      "rawPeak": 0,
+      "guardThreshold": 0.98
+    }
+  }
+}

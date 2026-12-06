@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "acceptance-equal-amplitude-anti-phase",
+  "sampleRate": 48000,
+  "programLength": 6,
+  "delayBudget": 2,
+  "limits": {
+    "amplitude": 0.3125,
+    "step": 0.3125
+  },
+  "writeSlots": [
+    2,
+    3,
+    4
+  ],
+  "deadline": 4,
+  "processors": [
+    {
+      "id": "P1",
+      "name": "第一台",
+      "pcm": [
+        0.75,
+        0.75,
+        -0.75,
+        -0.25,
+        0.75,
+        0.75
+      ],
+      "oldDelay": 0,
+      "newDelay": 1
+    },
+    {
+      "id": "P2",
+      "name": "第二台",
+      "pcm": [
+        -0.75,
+        -0.75,
+        0.75,
+        0.25,
+        -0.75,
+        -0.75
+      ],
+      "oldDelay": 0,
+      "newDelay": 0.5
+    }
+  ]
+}
