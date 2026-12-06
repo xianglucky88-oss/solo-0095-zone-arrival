@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js && node tools/zone-trial-check.js",
+    "check:legacy": "node tools/check.js",
+    "check:zone": "node tools/zone-trial-check.js"
   },
   "engines": {
     "node": ">=20"
