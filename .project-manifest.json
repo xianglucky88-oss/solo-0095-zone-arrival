@@ -79,6 +79,42 @@
       "file": "domain/wav.js"
     },
     {
+      "id": "domain/first-arrival",
+      "file": "domain/first-arrival.js"
+    },
+    {
+      "id": "domain/bus-plan",
+      "file": "domain/bus-plan.js"
+    },
+    {
+      "id": "domain/fractional",
+      "file": "domain/fractional.js"
+    },
+    {
+      "id": "domain/dual-input",
+      "file": "domain/dual-input.js"
+    },
+    {
+      "id": "domain/dual-audio",
+      "file": "domain/dual-audio.js"
+    },
+    {
+      "id": "domain/dual-pipeline",
+      "file": "domain/dual-pipeline.js"
+    },
+    {
+      "id": "domain/dual-sample",
+      "file": "domain/dual-sample.js"
+    },
+    {
+      "id": "domain/dual-views",
+      "file": "domain/dual-views.js"
+    },
+    {
+      "id": "domain/dual-product",
+      "file": "domain/dual-product.js"
+    },
+    {
       "id": "tools/assets",
       "file": "tools/assets.js"
     },
@@ -89,6 +125,10 @@
     {
       "id": "tools/check",
       "file": "tools/check.js"
+    },
+    {
+      "id": "tools/dual-check",
+      "file": "tools/dual-check.js"
     },
     {
       "id": "tools/modules",
@@ -335,6 +375,32 @@
         "domain/format",
         "domain/views"
       ]
+    },
+    {
+      "id": "dual-bus",
+      "name": "双试声总线签档",
+      "entry": "浏览器工作流“双试声 · 总线签档”（顶部模式切换）",
+      "steps": [
+        "载入 version 2 素材：每席两次同探针试声、发射零点与亚样点容差",
+        "两次同号合格峰求共同支持首达范围",
+        "每条有可测席总线签一个预算内档，共用目标样点并按全范围残差择优",
+        "同席两试次共用发射轴试听，四路共用防过载增益",
+        "生成签档校准表 JSON 与左右对照 WAV"
+      ],
+      "success": "甲乙共线拨 1、目标 5.75、最坏残差 0.75；首达 [4,4.5]/[5,5.5]/[6.5,6.5]",
+      "failure": "无共同支持或极性冲突的席退出；无可测席或总线无合法档时全套停发并保留证据",
+      "verification": "node tools/check.js dual",
+      "module_ids": [
+        "domain/dual-input",
+        "domain/first-arrival",
+        "domain/bus-plan",
+        "domain/dual-audio",
+        "domain/dual-pipeline",
+        "domain/dual-sample",
+        "domain/dual-views",
+        "domain/dual-product",
+        "tools/dual-check"
+      ]
     }
   ],
   "complexity": {
@@ -348,7 +414,10 @@
       "对齐残差",
       "校准试听",
       "对照波形",
-      "校准表"
+      "校准表",
+      "双试声共同支持首达",
+      "物理总线档序列择优",
+      "四路共用防过载增益"
     ]
   }
 }
