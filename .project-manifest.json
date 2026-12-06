@@ -67,8 +67,24 @@
       "file": "domain/signal.js"
     },
     {
+      "id": "domain/shared-plan",
+      "file": "domain/shared-plan.js"
+    },
+    {
       "id": "domain/svg",
       "file": "domain/svg.js"
+    },
+    {
+      "id": "domain/theater-case",
+      "file": "domain/theater-case.js"
+    },
+    {
+      "id": "domain/theater-report",
+      "file": "domain/theater-report.js"
+    },
+    {
+      "id": "domain/theater-session",
+      "file": "domain/theater-session.js"
     },
     {
       "id": "domain/views",
@@ -97,6 +113,10 @@
     {
       "id": "tools/serve",
       "file": "tools/serve.js"
+    },
+    {
+      "id": "tools/theater-check",
+      "file": "tools/theater-check.js"
     },
     {
       "id": "tools/usage-check",
@@ -334,6 +354,28 @@
         "domain/delay-plan",
         "domain/format",
         "domain/views"
+      ]
+    },
+    {
+      "id": "theater",
+      "name": "剧场共享反射补偿",
+      "entry": "浏览器工作流“剧场共享补偿／选席试听对照／验收核对”",
+      "steps": [
+        "读取各席同零点有符号单位脉冲响应与直达门槛",
+        "枚举共用迟后档并按最坏席反射能量字典序选档",
+        "逐席显示原首达、反射能量与新增晚响，下载同一补偿档",
+        "选席后用原、改单位响应对听同一节目并核对相叠与尾长"
+      ],
+      "success": "选定迟后两格 −0.4，甲席第7样点 −0.1 晚响，乙席首达第4样点反相不变",
+      "failure": "一席无首达则补录停签；直达窗变化超容差或附加总和超预算的档位不可行",
+      "verification": "node tools/check.js theater",
+      "module_ids": [
+        "domain/shared-plan",
+        "domain/theater-case",
+        "domain/theater-report",
+        "domain/views",
+        "domain/product",
+        "tools/theater-check"
       ]
     }
   ],

@@ -1,7 +1,5 @@
 import { element } from './dom.js';
-export function records(columns, rows) {
-    const host = document.querySelector('#records');
-    host.hidden = columns.length === 0;
+function renderTable(columns, rows) {
     const table = element('table');
     const header = table.createTHead().insertRow();
     for (const label of columns) {
@@ -15,5 +13,11 @@ export function records(columns, rows) {
         for (const cell of row)
             entry.append(element('td', cell ?? '—'));
     }
-    host.replaceChildren(table);
+    return table;
+}
+export function records(columns, rows, extraTables = []) {
+    const host = document.querySelector('#records');
+    const tables = [renderTable(columns ?? [], rows ?? []), ...extraTables.map(t => renderTable(t.columns, t.rows))];
+    host.hidden = (columns?.length ?? 0) === 0 && extraTables.length === 0;
+    host.replaceChildren(...tables);
 }

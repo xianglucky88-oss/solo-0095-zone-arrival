@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "check:theater": "node tools/theater-check.js"
   },
   "engines": {
     "node": ">=20"
