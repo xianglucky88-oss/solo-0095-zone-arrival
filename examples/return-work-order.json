@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sampleRate": 16000,
+  "pairCount": 2,
+  "windowSamples": 3,
+  "peakLimit": 0.5,
+  "weights": [2, 1],
+  "gainChoices": [
+    [0.25, 0.5],
+    [0.25, 0.5]
+  ],
+  "pairNames": ["甲", "乙"],
+  "responses": [
+    [
+      [0, 0.5, -0.25],
+      [0, 0.25, 0]
+    ],
+    [
+      [0, 0.5, 0],
+      [0, 0.5, 0]
+    ]
+  ],
+  "programs": [
+    [1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0]
+  ],
+  "throughSample": 4,
+  "protectionGain": 1
+}

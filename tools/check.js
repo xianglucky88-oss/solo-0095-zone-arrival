@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import { product } from '../domain/product.js';
 import { verify } from './usage-check.js';
 const id = process.argv[2];
+if (id === 'return') {
+    await import('./return-check.js');
+    process.exit(0);
+}
 const views = id ? product.views.filter(view => view.id === id) : product.views;
 assert.ok(views.length, `Unknown workflow: ${id}`);
 for (const view of views) {
@@ -10,3 +14,5 @@ for (const view of views) {
     console.log(`${view.id} | ${report.metrics.map(([label, value]) => `${label}=${value}`).join(' | ')}`);
 }
 assert.throws(() => product.load({ version: -1 }));
+if (!id)
+    await import('./return-check.js');

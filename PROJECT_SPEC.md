@@ -18,3 +18,4 @@
 | 校准试听 | 构建前后对照混音、下载 WAV | 用共用增益输出立体声 PCM 对照 | 所有分区未测时无试听输出 | `node tools/check.js listening` |
 | 对照波形 | 打开对照波形、比较校准前后曲线 | 两侧波形可直接对比缩放及信号分布 | 未测分区不纳入曲线求和 | `node tools/check.js compare` |
 | 校准表 | 生成延时配置、下载 JSON | 保留采样率、对齐目标和分区状态 | 未测分区明确记录不可用 | `node tools/check.js export` |
+| 返送签约 | 校验 N×N 回响窗、枚举增益档、渲染逐话筒左右 WAV | 输出获签档位、各话筒一圈最坏峰值和 WAV | 缺路/窗不全/削顶/发声点非零或无可行档时停签锁档 | `node tools/check.js return` |

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>到声校准台 · 返送签约试音</title>
+    <link rel="stylesheet" href="./screen.css">
+    <style>
+      .return-panel { background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; padding: 16px; margin-top: 16px; }
+      .return-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 32%); gap: 18px; align-items: start; }
+      .return-grid > section, .return-grid > aside { margin-top: 0; }
+      .error-text { color: #9b1c1c; font-weight: 650; }
+      .ok-text { color: var(--accent); font-weight: 650; }
+      a { color: var(--accent); }
+      @media (max-width: 800px) { .return-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>到声校准台 · 返送签约试音</h1>
+      <p>校验 N×N 有符号单位响应，枚举至多六档非负增益，最大化加权档位和，并导出逐话筒“左断开／右返送”立体声 WAV。<a href="./index.html">返回原首达校准</a></p>
+    </header>
+    <main>
+      <section id="controls" aria-label="操作">
+        <button id="sign-button" type="button">应用工单并签约</button>
+        <label>导入工单 <input id="source-file" type="file" accept=".json,application/json"></label>
+        <button id="reset-button" type="button">载入题给两对设备示例</button>
+      </section>
+      <p id="notice" role="status"></p>
+      <div class="return-grid">
+        <section id="result-table" class="return-panel" aria-label="签约结果"></section>
+        <aside class="return-panel">
+          <h2 id="result-title">尚未签约</h2>
+          <dl id="metrics"></dl>
+          <section id="exports" aria-label="下载"></section>
+        </aside>
+      </div>
+      <details class="return-panel" open>
+        <summary>返送工单 JSON（可直接编辑后应用）</summary>
+        <label for="source-text">响应方向为 responses[扬声器][话筒][回响偏移]；节目矩阵与 throughSample 决定试听长度。</label>
+        <textarea id="source-text" rows="18" spellcheck="false"></textarea>
+      </details>
+    </main>
+    <script type="module" src="./ui/return-app.js"></script>
+  </body>
+</html>

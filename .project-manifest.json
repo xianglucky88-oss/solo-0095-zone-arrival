@@ -59,6 +59,18 @@
       "file": "domain/product.js"
     },
     {
+      "id": "domain/return-audition",
+      "file": "domain/return-audition.js"
+    },
+    {
+      "id": "domain/return-fixture",
+      "file": "domain/return-fixture.js"
+    },
+    {
+      "id": "domain/return-signing",
+      "file": "domain/return-signing.js"
+    },
+    {
       "id": "domain/sample",
       "file": "domain/sample.js"
     },
@@ -103,6 +115,14 @@
       "file": "tools/usage-check.js"
     },
     {
+      "id": "tools/return-check",
+      "file": "tools/return-check.js"
+    },
+    {
+      "id": "tools/return-cli",
+      "file": "tools/return-cli.js"
+    },
+    {
       "id": "ui/app",
       "file": "ui/app.js"
     },
@@ -145,6 +165,10 @@
     {
       "id": "ui/records",
       "file": "ui/records.js"
+    },
+    {
+      "id": "ui/return-app",
+      "file": "ui/return-app.js"
     },
     {
       "id": "ui/screen",
@@ -335,6 +359,26 @@
         "domain/format",
         "domain/views"
       ]
+    },
+    {
+      "id": "return",
+      "name": "返送签约试音",
+      "entry": "命令行/独立返送页面工作流",
+      "steps": [
+        "校验 N×N 回响窗与记录完整性",
+        "枚举至多六档非负增益并按权重和与话筒次序签约",
+        "逐话筒渲染左断开/右返送立体声 WAV"
+      ],
+      "success": "输出获签档位、各话筒最坏峰值和 WAV；题给向量为甲 0.5、乙 0.25",
+      "failure": "缺路、窗不全、窗内削顶、发声样点非零或无可行档位时停签并锁定档位",
+      "verification": "node tools/check.js return",
+      "module_ids": [
+        "domain/return-signing",
+        "domain/return-audition",
+        "domain/return-fixture",
+        "tools/return-check",
+        "tools/return-cli"
+      ]
     }
   ],
   "complexity": {
@@ -348,7 +392,8 @@
       "对齐残差",
       "校准试听",
       "对照波形",
-      "校准表"
+      "校准表",
+      "返送签约试音"
     ]
   }
 }
