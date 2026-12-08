@@ -3,6 +3,38 @@
   "project_shape": "frontend",
   "modules": [
     {
+      "id": "domain/align",
+      "file": "domain/align.js"
+    },
+    {
+      "id": "domain/audition-batch",
+      "file": "domain/audition-batch.js"
+    },
+    {
+      "id": "domain/audition-controls",
+      "file": "domain/audition-controls.js"
+    },
+    {
+      "id": "domain/audition-input",
+      "file": "domain/audition-input.js"
+    },
+    {
+      "id": "domain/audition-mix",
+      "file": "domain/audition-mix.js"
+    },
+    {
+      "id": "domain/audition-plan",
+      "file": "domain/audition-plan.js"
+    },
+    {
+      "id": "domain/audition-verify",
+      "file": "domain/audition-verify.js"
+    },
+    {
+      "id": "domain/audition-views",
+      "file": "domain/audition-views.js"
+    },
+    {
       "id": "domain/artifacts",
       "file": "domain/artifacts.js"
     },
@@ -335,6 +367,77 @@
         "domain/format",
         "domain/views"
       ]
+    },
+    {
+      "id": "audition-trial",
+      "name": "极性试拨",
+      "entry": "浏览器工作流“极性试拨”",
+      "steps": [
+        "枚举整箱极性配置",
+        "按交接窗均方根下限择优"
+      ],
+      "success": "试拨表附预测原接线和改线试听，先少翻箱再最大化最差窗比值",
+      "failure": "无解只听原接线",
+      "verification": "node tools/check.js audition-trial",
+      "module_ids": [
+        "domain/audition-input",
+        "domain/audition-plan",
+        "domain/audition-mix",
+        "domain/artifacts",
+        "domain/audition-views"
+      ]
+    },
+    {
+      "id": "audition-batch",
+      "name": "批次与实录",
+      "entry": "浏览器工作流“批次与实录”",
+      "steps": [
+        "下发生成当前批次",
+        "采集归属本批的全开实录"
+      ],
+      "success": "实录按批次和采集时点归属，改延时/重选/回拨另起批次",
+      "failure": "早于本批开始的旧录拒收，旧批保留历史",
+      "verification": "node tools/check.js audition-batch",
+      "module_ids": [
+        "domain/audition-batch",
+        "domain/audition-controls",
+        "domain/audition-views"
+      ]
+    },
+    {
+      "id": "audition-verify",
+      "name": "签单核验",
+      "entry": "浏览器工作流“签单核验”",
+      "steps": [
+        "核对同会话零点与实拨极性",
+        "核对全长、窗口均方根与预测误差"
+      ],
+      "success": "全部核验项通过方可签单",
+      "failure": "任一核验项不通过即拒签",
+      "verification": "node tools/check.js audition-verify",
+      "module_ids": [
+        "domain/audition-verify",
+        "domain/audition-batch",
+        "domain/audition-views"
+      ]
+    },
+    {
+      "id": "audition-signed",
+      "name": "签单试听",
+      "entry": "浏览器工作流“签单试听”",
+      "steps": [
+        "生成签单立体声",
+        "下载签单 WAV 与 JSON"
+      ],
+      "success": "右声道用现场声、左为预测原接线，共用保护增益",
+      "failure": "未签单时无试听输出",
+      "verification": "node tools/check.js audition-signed",
+      "module_ids": [
+        "domain/audition-mix",
+        "domain/artifacts",
+        "domain/wav",
+        "domain/audition-views"
+      ]
     }
   ],
   "complexity": {
@@ -348,7 +451,11 @@
       "对齐残差",
       "校准试听",
       "对照波形",
-      "校准表"
+      "校准表",
+      "极性试拨",
+      "批次与实录",
+      "签单核验",
+      "签单试听"
     ]
   }
 }

@@ -12,7 +12,7 @@ export function verify(product, view) {
     assert.equal(silent.mix.channels, 0);
     const all = product.load({ ...input, maxDelay: 80 });
     assert.ok(all.delay.rows.every(z => z.status === 'aligned'));
-    const result = view.read(r);
+    const result = view.read(r, { audition: r.audition?.state ?? null });
     if (view.id === 'listening')
         assert.equal(new DataView(result.files[0].body).getUint16(22, true), 2);
     if (view.id === 'export')

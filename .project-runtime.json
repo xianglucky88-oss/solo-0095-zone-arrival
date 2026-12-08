@@ -46,6 +46,22 @@
     {
       "workflow_id": "export",
       "command": "node tools/check.js export"
+    },
+    {
+      "workflow_id": "audition-trial",
+      "command": "node tools/check.js audition-trial"
+    },
+    {
+      "workflow_id": "audition-batch",
+      "command": "node tools/check.js audition-batch"
+    },
+    {
+      "workflow_id": "audition-verify",
+      "command": "node tools/check.js audition-verify"
+    },
+    {
+      "workflow_id": "audition-signed",
+      "command": "node tools/check.js audition-signed"
     }
   ]
 }
